@@ -1,0 +1,16 @@
+id = "sinapi"
+name = "SINAPI"
+description = "Prices the model with Brazil's SINAPI costs (CAIXA/IBGE) in one click: colors the floor plans by what each element costs, draws the budget table in a view ready for a sheet, puts the unit cost and SINAPI codes on the types and exports a CSV. Choose the state, tax regime, BDI and month. Asks for the network permission to download the prices from the plugin's mirror on raw.githubusercontent.com only."
+authors = ["Francis Rebouças"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/francisreboucas/constructcraft-sinapi"
+tags = ["budget", "cost", "sinapi", "brazil", "quantities"]
+
+[[versions]]
+version = "0.1.0"
+api = 3
+url = "https://github.com/francisreboucas/constructcraft-sinapi/releases/download/v0.1.0/sinapi.zip"
+sha256 = "ff37ac27d6d46a8e2439aa30309e709925b2d242388ee04cb02dd20f64bdedf2"
+permissions = ["network"]
+min_app = "0.15.0"
+notes = "First release. Needs ConstructCraft 0.15.0 or later. Allow it to access the network in Manage → Plugins. Quantities come from the model: check them before using the budget."
