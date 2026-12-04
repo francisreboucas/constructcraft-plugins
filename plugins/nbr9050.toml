@@ -1,0 +1,15 @@
+id = "nbr9050"
+name = "NBR 9050"
+description = "Checks accessibility after ABNT NBR 9050 with one click and marks the floor plans: doors, ramps (slope, flights, width, landings, handrails), stairs (steps, width, handrails) and the turning circle in bathrooms, in red where they fail and green where they pass. No permissions."
+authors = ["Francis Rebouças"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/francisreboucas/constructcraft-nbr9050"
+tags = ["accessibility", "nbr-9050", "code-check", "brazil"]
+
+[[versions]]
+version = "0.1.0"
+api = 2
+url = "https://github.com/francisreboucas/constructcraft-nbr9050/releases/download/v0.1.0/nbr9050.zip"
+sha256 = "d9951ed309de2885b5a7c61e9c394aeafb3160fab9a5171d639facaab280a035"
+permissions = []
+notes = "First release. A partial check that does not replace a professional review."
