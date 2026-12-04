@@ -54,6 +54,7 @@
   function permText(perm) {
     if (perm === "files") return t("reads and writes files", "lê e grava arquivos");
     if (perm === "tools") return t("runs external programs", "roda programas externos");
+    if (perm === "network") return t("downloads from the hosts it lists", "baixa dos hosts que lista");
     return perm;
   }
 

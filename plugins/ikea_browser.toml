@@ -1,0 +1,17 @@
+id = "ikea_browser"
+name = "IKEA Browser"
+description = "An IKEA tab in the Component Library: search 36,000+ IKEA 3D furniture models from the T-K-233/ikea-furniture dataset on Hugging Face, filter by category, color and size, and place them. Asks for the network permission to download the catalog, pictures and models from Hugging Face only."
+authors = ["Kiel Foreman"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/kielforeman-collab/constructcraft-ikea-browser"
+homepage = "https://kielforeman-collab.github.io/constructcraft-ikea-browser/"
+tags = ["furniture", "catalog", "ikea", "interiors"]
+
+[[versions]]
+version = "0.2.2"
+api = 3
+url = "https://github.com/kielforeman-collab/constructcraft-ikea-browser/releases/download/v0.2.2/ikea_browser-v0.2.2.zip"
+sha256 = "aedeb750ee1f57784bf6ac84aea113ab0fef4aa1fafe659c8dd7fdf1cadff9a6"
+permissions = ["network"]
+min_app = "0.15.0"
+notes = "Needs ConstructCraft 0.15.0 or later. Allow it to access the network in Manage → Plugins."
