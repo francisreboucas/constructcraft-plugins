@@ -7,7 +7,7 @@
     python scripts/index.py build --check      # fail if index.json is not up to date
 
 The rules for entries and archives are in CONTRIBUTING.md. The manifest rules
-mirror ConstructCraft's own loader (crates/cc_lua/src/plugin.rs).
+mirror ConstructCraft's own loader (crates/cc_plugins/src/plugin.rs).
 """
 
 from __future__ import annotations
@@ -30,8 +30,8 @@ INDEX = ROOT / "index.json"
 # The format of index.json; bumped when a reader would misread a new one.
 INDEX_FORMAT = 1
 # The newest plugin API a released ConstructCraft provides.
-MAX_API = 2
-KNOWN_PERMISSIONS = {"files", "tools"}
+MAX_API = 3
+KNOWN_PERMISSIONS = {"files", "tools", "network"}
 MAX_ICON = 64 * 1024
 MAX_ARCHIVE = 20 * 1024 * 1024
 MAX_FILES = 2000
@@ -233,6 +233,17 @@ def check_archive(entry: dict, v: dict, data: bytes, where: str, p: Problems) ->
                 p.add(where, f"button icon {icon} is larger than {MAX_ICON} bytes")
         if "tools" in manifest and "tools" not in manifest.get("permissions", []):
             p.add(where, "plugin.toml has [[tools]] but not the 'tools' permission")
+    perms = manifest.get("permissions", [])
+    hosts = manifest.get("allowed_hosts", [])
+    if not (isinstance(api, int) and api >= 3):
+        uses = {"the 'network' permission": "network" in perms, "allowed_hosts": "allowed_hosts" in manifest,
+                "[[catalogs]]": "catalogs" in manifest}
+        for what in (w for w, used in uses.items() if used):
+            p.add(where, f"plugin.toml has {what}, which needs api = 3")
+    elif "network" in perms and not (isinstance(hosts, list) and hosts):
+        p.add(where, "plugin.toml asks for the 'network' permission but lists no allowed_hosts")
+    elif hosts and "network" not in perms:
+        p.add(where, "plugin.toml has allowed_hosts but not the 'network' permission")
 
 
 def load_entries(p: Problems) -> list[dict]:

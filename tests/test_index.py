@@ -65,7 +65,7 @@ class Entries(unittest.TestCase):
             (entry_text().replace("api = 1", "api = 9"), "room_tools.toml", "api:"),
             (entry_text().replace("https://github.com/someone/room_tools/releases", "http://x"), "room_tools.toml", "url:"),
             (entry_text(sha="xyz"), "room_tools.toml", "sha256"),
-            (entry_text(version_extra='permissions = ["network"]'), "room_tools.toml", "permissions"),
+            (entry_text(version_extra='permissions = ["internet"]'), "room_tools.toml", "permissions"),
             (entry_text(version_extra='path = "../up"'), "room_tools.toml", "path:"),
             (entry_text().replace('version = "1.2.0"', 'version = "1.2"'), "room_tools.toml", "version:"),
             (entry_text().replace('tags = ["architecture"]', 'tags = ["Bad Tag"]'), "room_tools.toml", "tags"),
@@ -127,14 +127,15 @@ class Api2(unittest.TestCase):
         index.check_archive(entry, entry["versions"][0], data, "t", p)
         return p.items
 
-    def test_api_2_is_accepted_and_3_refused(self):
-        _, problems = check_text(entry_text().replace("api = 1", "api = 2"))
-        self.assertEqual(problems, [])
-        _, problems = check_text(entry_text().replace("api = 1", "api = 3"))
+    def test_api_2_and_3_are_accepted_and_4_refused(self):
+        for api in (2, 3):
+            _, problems = check_text(entry_text().replace("api = 1", f"api = {api}"))
+            self.assertEqual(problems, [])
+        _, problems = check_text(entry_text().replace("api = 1", "api = 4"))
         self.assertTrue(any("api:" in x for x in problems), problems)
 
     def test_permissions(self):
-        _, problems = check_text(entry_text(version_extra='permissions = ["files", "tools"]'))
+        _, problems = check_text(entry_text(version_extra='permissions = ["files", "tools", "network"]'))
         self.assertEqual(problems, [])
         _, problems = check_text(entry_text(version_extra='permissions = ["shell"]'))
         self.assertTrue(any("permissions" in x for x in problems), problems)
@@ -156,6 +157,35 @@ class Api2(unittest.TestCase):
         self.assertTrue(any("'tools' permission" in x for x in problems), problems)
         m2 = m.replace("api = 2", 'api = 2\npermissions = ["tools"]')
         self.assertEqual(self.check2({"plugin.toml": m2, "main.lua": ""}, '["tools"]'), [])
+
+
+class Api3(unittest.TestCase):
+    NET = 'permissions = ["network"]\nallowed_hosts = ["example.org"]\n'
+
+    def check3(self, manifest: str, perms: str = '["network"]', api: int = 3) -> list[str]:
+        data = zip_of({"plugin.toml": manifest, "main.lua": ""})
+        text = entry_text(sha=hashlib.sha256(data).hexdigest(), version_extra=f"permissions = {perms}")
+        entry, problems = check_text(text.replace("api = 1", f"api = {api}"))
+        self.assertEqual(problems, [])
+        p = index.Problems()
+        index.check_archive(entry, entry["versions"][0], data, "t", p)
+        return p.items
+
+    def test_network_with_hosts_and_catalogs_passes(self):
+        m = MANIFEST.replace("api = 1", "api = 3") + self.NET + '[[catalogs]]\nid = "shop"\nlabel = "Shop"\n'
+        self.assertEqual(self.check3(m), [])
+
+    def test_network_needs_hosts_and_hosts_need_network(self):
+        m = MANIFEST.replace("api = 1", "api = 3") + 'permissions = ["network"]\n'
+        self.assertTrue(any("no allowed_hosts" in x for x in self.check3(m)))
+        m = MANIFEST.replace("api = 1", "api = 3") + 'allowed_hosts = ["example.org"]\n'
+        self.assertTrue(any("not the 'network' permission" in x for x in self.check3(m, "[]")))
+
+    def test_api_3_features_need_api_3(self):
+        m = MANIFEST.replace("api = 1", "api = 2") + self.NET
+        self.assertTrue(any("needs api = 3" in x for x in self.check3(m, api=2)))
+        m = MANIFEST.replace("api = 1", "api = 2") + '[[catalogs]]\nid = "shop"\n'
+        self.assertTrue(any("needs api = 3" in x for x in self.check3(m, "[]", api=2)))
 
 
 class Build(unittest.TestCase):

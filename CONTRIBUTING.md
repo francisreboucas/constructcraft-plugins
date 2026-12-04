@@ -22,7 +22,7 @@ tags = ["architecture", "rooms"]               # optional, up to 8
 
 [[versions]]
 version = "0.1.0"                     # the version in your plugin.toml
-api = 2                               # the api in your plugin.toml
+api = 3                               # the api in your plugin.toml
 url = "https://github.com/you/quick_rooms/releases/download/v0.1.0/quick_rooms.zip"
 sha256 = "…"                          # sha256sum quick_rooms.zip
 permissions = []                      # e.g. ["files"]; the permissions in your plugin.toml
@@ -55,13 +55,14 @@ You do not need to edit `index.json`: it is rebuilt when the pull request is mer
 
 ## Permissions
 
-`api = 2` is the current plugin API; api 1 plugins still load.
+`api = 3` is the current plugin API (ConstructCraft 0.15.0 and later); api 1 and 2 plugins still load. Set `min_app = "0.15.0"` on api 3 versions.
 
 - `files`: read or write any file through ConstructCraft's commands (import, export, save).
 - `tools`: run an external program that the user approves and configures, such as a simulator. The plugin declares it in `[[tools]]`.
+- `network` (api 3): fetch `https://` URLs, only on the hosts listed in `allowed_hosts`, into the plugin's own cache. The user allows it per plugin.
 
-Ask only for what the plugin needs, and say why in its description. Plugins never get network access.
+Ask only for what the plugin needs, and say why in its description. Without `network`, plugins have no network access.
 
 With api 2 a plugin often does not need `files`: it can instead receive just the file the user picks, through the `save_path` and `open_path` parameters.
 
-With api 2 the archive check also looks for every `[[buttons]]` icon (an `.svg` of at most 64 KiB) and refuses `[[tools]]` without the `tools` permission.
+With api 2 the archive check also looks for every `[[buttons]]` icon (an `.svg` of at most 64 KiB) and refuses `[[tools]]` without the `tools` permission. With api 3 it refuses the `network` permission without `allowed_hosts`, and `allowed_hosts` without the `network` permission; `network`, `allowed_hosts` and `[[catalogs]]` need api 3.
