@@ -1,6 +1,6 @@
 id = "energyplus"
 name = "EnergyPlus"
-description = "Export the building as an EnergyPlus model, simulate it and keep each room's heating and cooling loads. Asks for the tools permission to run EnergyPlus, which you install and approve."
+description = "Export the building as an EnergyPlus model, simulate it and keep each room's heating and cooling loads, shown in a report and a heat map on the plans. Asks for the tools permission to run EnergyPlus, which you install and approve."
 authors = ["Francis Rebouças"]
 license = "GPL-3.0-or-later"
 repository = "https://github.com/francisreboucas/constructcraft-energyplus"
@@ -13,3 +13,11 @@ url = "https://github.com/francisreboucas/constructcraft-energyplus/releases/dow
 sha256 = "d54a80f6de6376a67a137706855f02029f7f638135cd6bfdad163df2d44d81ad"
 permissions = ["tools"]
 notes = "First release. Needs EnergyPlus 26.2."
+
+[[versions]]
+version = "0.3.0"
+api = 2
+url = "https://github.com/francisreboucas/constructcraft-energyplus/releases/download/v0.3.0/energyplus.zip"
+sha256 = "72b90c8fd4495f760ac82b4c094663e08c8b8d1c435adb3c1b4e0276a164b446"
+permissions = ["tools"]
+notes = "A report (web page) and a heat map on the plans show the results; the report language is a setting. Needs EnergyPlus 26.2."
