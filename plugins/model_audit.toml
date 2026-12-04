@@ -1,0 +1,15 @@
+id = "model_audit"
+name = "Model audit"
+description = "Finds common modeling mistakes in one click and marks them in the floor plans: overlapping walls and walls that stop short, unenclosed or repeated rooms, overlapping doors and windows or ones outside their wall, duplicate elements, pipes that almost connect and fixtures left unconnected. Red for errors, orange for warnings, each with a numbered note. No permissions."
+authors = ["Francis Rebouças"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/francisreboucas/constructcraft-audit"
+tags = ["audit", "model-check", "quality", "qa"]
+
+[[versions]]
+version = "0.1.0"
+api = 2
+url = "https://github.com/francisreboucas/constructcraft-audit/releases/download/v0.1.0/model_audit.zip"
+sha256 = "a2ef7c7934f5f7e67762296ac9a39bef09d6a83009bda34f8c04912b216e566b"
+permissions = []
+notes = "First release. Finds common mistakes; what it does not mark is not necessarily right."
